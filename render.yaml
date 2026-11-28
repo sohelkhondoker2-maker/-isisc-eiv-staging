@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: isisc-eiv-review-workspace
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /health
+    disk:
+      name: isisc-eiv-review-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: EIV_MAX_FILE_BYTES
+        value: "5242880"
+      - key: EIV_MAX_FILES
+        value: "20"
+      - key: EIV_REVIEW_DB_PATH
+        value: /app/data/review.sqlite3
+      - key: EIV_AUDIT_PATH
+        value: /app/data/audit.jsonl
+      - key: EIV_SESSION_SECRET
+        generateValue: true
+      - key: EIV_REVIEWER_USERNAME
+        value: reviewer
+      - key: EIV_REVIEWER_PASSWORD
+        sync: false
+      - key: EIV_COOKIE_SECURE
+        value: "true"
